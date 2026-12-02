@@ -29,7 +29,7 @@ class SerpService:
             keys = ["rating", "title", "price", "product_id"]
             mapKey = "product_id"
             if "organic_results" in response:
-                organicResults = results["organic_results"]
+                organicResults = response["organic_results"]
                 for result in organicResults:
                     obj = {}
                     for key in keys:
@@ -37,6 +37,7 @@ class SerpService:
                              obj[key] = result[key]
                     if mapKey in result:
                         self.productResults[mapKey] = result 
+                    self.productResults[obj["product_id"]] = obj 
                     results.append(obj)
             return results 
         except Exception as e:
