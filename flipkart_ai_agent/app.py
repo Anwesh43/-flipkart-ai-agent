@@ -4,4 +4,4 @@ import asyncio
 
 if __name__ == "__main__" and len(sys.argv) > 1:
     prompt = sys.argv[1:]
-    asyncio.run(analyseFlipkartTools(prompt = prompt))
+    asyncio.run(analyseFlipkartTools(query = prompt))
